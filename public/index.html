@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechFlow Solutions – Enterprise AI & Digital Transformation</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030712;--surface:#0d1117;--surface2:#111827;--accent:#00e5ff;--accent2:#7c3aed;--text:#f0f6ff;--muted:#6b7a99;--border:rgba(0,229,255,0.12);--glow:0 0 40px rgba(0,229,255,0.18)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;line-height:1.7}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3.5rem;background:rgba(3,7,18,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;color:var(--text);text-decoration:none;letter-spacing:-0.02em;cursor:pointer}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.6rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.82rem;font-weight:400;letter-spacing:0.04em;text-transform:uppercase;transition:color 0.25s;cursor:pointer;padding-bottom:2px;border-bottom:2px solid transparent}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);border-bottom-color:var(--accent)}
+.nav-cta{background:var(--accent);color:#000;padding:0.5rem 1.3rem;border-radius:4px;font-size:0.83rem;font-weight:600;text-decoration:none;font-family:'Syne',sans-serif;border:none;cursor:pointer;transition:box-shadow 0.25s}
+.nav-cta:hover{box-shadow:0 0 20px rgba(0,229,255,0.5)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--text);display:block}
+/* PAGE SYSTEM */
+.page{display:none}
+.page.active{display:block}
+/* SHARED */
+.sec{padding:5.5rem 3.5rem}
+.sec-surface{background:var(--surface)}
+.sec-bg{background:var(--bg)}
+.sec-s2{background:var(--surface2)}
+.tag{font-size:0.73rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:0.9rem}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,5.5vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-0.03em;margin-bottom:1.4rem}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,3.2vw,2.8rem);font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-bottom:1.1rem}
+h3{font-family:'Syne',sans-serif;font-weight:700}
+.sub{color:var(--muted);font-size:1rem;max-width:560px;margin-bottom:2.8rem;line-height:1.8}
+.btn{background:var(--accent);color:#000;padding:0.85rem 1.9rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;text-decoration:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:0.4rem;transition:box-shadow 0.3s,transform 0.2s}
+.btn:hover{box-shadow:0 0 28px rgba(0,229,255,0.4);transform:translateY(-1px)}
+.btn-g{border:1px solid var(--border);color:var(--text);padding:0.85rem 1.9rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;font-size:0.9rem;text-decoration:none;background:transparent;cursor:pointer;transition:border-color 0.3s,background 0.3s}
+.btn-g:hover{border-color:var(--accent);background:rgba(0,229,255,0.05)}
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3.5rem 4rem;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 40%,transparent 100%)}
+.hero-glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(0,229,255,0.12) 0%,rgba(124,58,237,0.08) 40%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;max-width:800px}
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;border:1px solid var(--border);background:rgba(0,229,255,0.05);padding:0.4rem 1rem;border-radius:999px;font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1.8rem}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;padding-top:3rem;border-top:1px solid var(--border);flex-wrap:wrap}
+.stat-n{font-family:'Syne',sans-serif;font-size:2.3rem;font-weight:800;color:var(--accent);line-height:1}
+.stat-l{font-size:0.8rem;color:var(--muted);margin-top:0.3rem}
+/* GRIDS */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+/* VALUE CARDS */
+.vcard{background:var(--surface2);border:1px solid var(--border);padding:2.3rem;border-radius:8px;position:relative;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s}
+.vcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.vcard:hover{transform:translateY(-4px);box-shadow:var(--glow)}
+.vcard:hover::before{transform:scaleX(1)}
+.vicon{font-size:1.9rem;margin-bottom:1.1rem;display:block}
+.vcard h3{font-size:1.05rem;margin-bottom:0.6rem}
+.vcard p{color:var(--muted);font-size:0.9rem;line-height:1.7}
+/* CASE TEASER */
+.ct-item{display:flex;align-items:center;gap:1.4rem;background:var(--surface2);border:1px solid var(--border);padding:1.4rem 1.8rem;border-radius:8px;cursor:pointer;transition:border-color 0.25s,background 0.25s;margin-bottom:1rem}
+.ct-item:hover{border-color:var(--accent);background:rgba(0,229,255,0.03)}
+.ct-stat{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--accent);min-width:80px}
+.ct-title{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.2rem}
+.ct-desc{color:var(--muted);font-size:0.85rem}
+.ct-arrow{margin-left:auto;color:var(--accent);font-size:1.1rem}
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5px;background:var(--border);border:1px solid var(--border)}
+.svc-card{background:var(--surface);padding:2.3rem;position:relative;overflow:hidden;transition:background 0.3s}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.svc-card:hover{background:rgba(0,229,255,0.03)}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-icon{width:46px;height:46px;margin-bottom:1.4rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;font-size:1.3rem}
+.svc-card h3{font-size:1.05rem;margin-bottom:0.6rem}
+.svc-card p{color:var(--muted);font-size:0.9rem;line-height:1.7}
+/* ENG CARDS */
+.eng-card{background:var(--bg);border:1px solid var(--border);padding:2rem;border-radius:8px;transition:border-color 0.3s,transform 0.3s}
+.eng-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.eng-num{font-family:'Syne',sans-serif;font-size:0.72rem;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.9rem;display:block}
+.eng-card h3{font-size:0.98rem;margin-bottom:0.5rem}
+.eng-card p{color:var(--muted);font-size:0.87rem;line-height:1.7}
+/* CASE FULL */
+.case-full{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:2rem;background:var(--surface);transition:box-shadow 0.3s}
+.case-full:hover{box-shadow:var(--glow)}
+.case-head{padding:2.2rem 2.8rem;border-bottom:1px solid var(--border);display:flex;gap:2.5rem;align-items:flex-start}
+.case-big-n{font-family:'Syne',sans-serif;font-size:3.6rem;font-weight:800;color:var(--accent);line-height:1;min-width:130px}
+.case-head h3{font-size:1.3rem;margin-bottom:0.4rem}
+.case-head p{color:var(--muted);font-size:0.9rem}
+.case-body{display:grid;grid-template-columns:1fr 1fr 1fr}
+.case-sec{padding:1.8rem 2.2rem;border-right:1px solid var(--border)}
+.case-sec:last-child{border-right:none}
+.case-lbl{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:0.7rem;display:block}
+.case-sec p{color:var(--muted);font-size:0.87rem;line-height:1.7}
+.res-list{list-style:none;display:flex;flex-direction:column;gap:0.45rem}
+.res-list li{color:var(--muted);font-size:0.87rem;display:flex;gap:0.5rem;align-items:flex-start}
+.res-list li::before{content:'✓';color:var(--accent);font-weight:700;flex-shrink:0}
+/* INDUSTRY */
+.ind-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:2.2rem;transition:border-color 0.3s,transform 0.3s}
+.ind-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.ind-top{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.3rem}
+.ind-icon{font-size:1.9rem}
+.ind-card h3{font-size:1.1rem}
+.ind-card>p{color:var(--muted);font-size:0.92rem;margin-bottom:1.1rem;line-height:1.7}
+.ind-bul{list-style:none;display:flex;flex-direction:column;gap:0.45rem}
+.ind-bul li{color:var(--muted);font-size:0.87rem;display:flex;gap:0.5rem}
+.ind-bul li::before{content:'→';color:var(--accent);flex-shrink:0}
+/* WHY */
+.why-card{background:var(--surface);border:1px solid var(--border);padding:1.8rem;border-radius:8px;display:flex;gap:1rem;align-items:flex-start;transition:border-color 0.3s}
+.why-card:hover{border-color:var(--accent)}
+.why-icon{font-size:1.4rem;flex-shrink:0}
+.why-card h3{font-size:0.96rem;margin-bottom:0.35rem}
+.why-card p{color:var(--muted);font-size:0.86rem;line-height:1.7}
+/* TEAM */
+.team-card{background:var(--surface2);border:1px solid var(--border);padding:2rem;border-radius:8px;text-align:center;transition:border-color 0.3s,transform 0.3s}
+.team-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.team-av{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));margin:0 auto 1.1rem;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.team-card h3{font-size:0.98rem;margin-bottom:0.35rem}
+.team-card p{color:var(--muted);font-size:0.84rem;line-height:1.7}
+/* LEADERSHIP */
+.leader-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s}
+.leader-card:hover{transform:translateY(-5px);box-shadow:var(--glow)}
+.leader-photo{height:200px;background:linear-gradient(135deg,var(--surface2),rgba(0,229,255,0.08));display:flex;align-items:center;justify-content:center;font-size:3.5rem;border-bottom:1px solid var(--border)}
+.leader-body{padding:1.8rem}
+.leader-body h3{font-size:1.1rem;margin-bottom:0.25rem}
+.leader-title{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.9rem;display:block}
+.leader-bio{color:var(--muted);font-size:0.87rem;line-height:1.7}
+.cred-wrap{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.1rem}
+.cred{background:rgba(0,229,255,0.07);border:1px solid var(--border);padding:0.25rem 0.75rem;border-radius:999px;font-size:0.73rem;color:var(--accent)}
+/* CAREERS */
+.perk-card{background:rgba(0,229,255,0.06);border:1px solid var(--border);padding:1.4rem;border-radius:8px}
+.perk-icon{font-size:1.4rem;margin-bottom:0.55rem;display:block}
+.perk-card h4{font-family:'Syne',sans-serif;font-size:0.92rem;font-weight:700;margin-bottom:0.25rem}
+.perk-card p{color:var(--muted);font-size:0.83rem}
+.role-item{background:var(--surface);border:1px solid var(--border);padding:1.7rem 2rem;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;transition:border-color 0.3s,background 0.3s;margin-bottom:1rem}
+.role-item:hover{border-color:var(--accent);background:rgba(0,229,255,0.03)}
+.role-info h4{font-family:'Syne',sans-serif;font-size:0.98rem;font-weight:700;margin-bottom:0.25rem}
+.role-info p{color:var(--muted);font-size:0.84rem}
+.role-tags{display:flex;gap:0.4rem;flex-wrap:wrap}
+.rtag{background:rgba(0,229,255,0.07);border:1px solid var(--border);padding:0.22rem 0.65rem;border-radius:999px;font-size:0.73rem;color:var(--accent)}
+.role-apply{background:transparent;border:1px solid var(--accent);color:var(--accent);padding:0.45rem 1.1rem;border-radius:4px;font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background 0.25s,color 0.25s}
+.role-apply:hover{background:var(--accent);color:#000}
+/* APPLY MODAL */
+.modal-ov{display:none;position:fixed;inset:0;z-index:500;background:rgba(3,7,18,0.92);backdrop-filter:blur(8px);align-items:center;justify-content:center}
+.modal-ov.open{display:flex}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2.8rem;max-width:500px;width:90%;position:relative}
+.modal-close{position:absolute;top:1.4rem;right:1.4rem;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;transition:color 0.2s}
+.modal-close:hover{color:var(--accent)}
+.modal-box h3{font-size:1.35rem;margin-bottom:0.4rem}
+.modal-box>p{color:var(--muted);font-size:0.88rem;margin-bottom:1.8rem}
+/* BLOG */
+.blog-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s}
+.blog-card:hover{transform:translateY(-5px);box-shadow:var(--glow)}
+.blog-thumb{height:185px;background:linear-gradient(135deg,var(--surface2),rgba(0,229,255,0.1));display:flex;align-items:center;justify-content:center;font-size:2.8rem;border-bottom:1px solid var(--border);position:relative}
+.blog-cat{position:absolute;top:1rem;left:1rem;background:var(--accent);color:#000;padding:0.22rem 0.65rem;border-radius:4px;font-family:'Syne',sans-serif;font-size:0.68rem;font-weight:700;text-transform:uppercase}
+.blog-body{padding:1.8rem}
+.blog-meta{font-size:0.76rem;color:var(--muted);margin-bottom:0.7rem}
+.blog-body h3{font-size:1rem;margin-bottom:0.6rem;line-height:1.4}
+.blog-body p{color:var(--muted);font-size:0.86rem;line-height:1.7;margin-bottom:1.1rem}
+.blog-read{font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:700;color:var(--accent);background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:0.35rem;transition:gap 0.2s;padding:0}
+.blog-read:hover{gap:0.6rem}
+/* NEWSLETTER */
+.nl-box{background:linear-gradient(135deg,rgba(0,229,255,0.08),rgba(124,58,237,0.08));border:1px solid var(--border);border-radius:12px;padding:3.2rem;text-align:center;margin-top:3rem}
+.nl-box h3{font-size:1.5rem;margin-bottom:0.7rem}
+.nl-box p{color:var(--muted);margin-bottom:1.8rem}
+.nl-form{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.nl-form input{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.82rem 1.3rem;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:0.93rem;outline:none;width:300px;transition:border-color 0.25s}
+.nl-form input:focus{border-color:var(--accent)}
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4.5rem}
+.contact-info h3{font-size:1.45rem;margin-bottom:1rem}
+.contact-info>p{color:var(--muted);margin-bottom:1.8rem;line-height:1.8}
+.ci-item{display:flex;align-items:flex-start;gap:1.1rem;margin-bottom:1.4rem}
+.ci-box{width:42px;height:42px;border-radius:8px;background:rgba(0,229,255,0.08);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ci-lbl{font-size:0.73rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.15rem}
+.ci-val{color:var(--muted);font-size:0.92rem}
+.ci-val a{color:var(--muted);text-decoration:none;transition:color 0.2s}
+.ci-val a:hover{color:var(--accent)}
+.cf-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2.8rem}
+.cf-box h3{font-size:1.25rem;margin-bottom:0.4rem}
+.cf-box>p{color:var(--muted);font-size:0.88rem;margin-bottom:1.8rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fstack{display:flex;flex-direction:column;gap:1rem}
+.fstack input,.fstack select,.fstack textarea,.frow input,.frow select{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:0.82rem 1.15rem;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:0.93rem;outline:none;transition:border-color 0.25s;width:100%}
+.fstack input:focus,.fstack select:focus,.fstack textarea:focus,.frow input:focus{border-color:var(--accent)}
+.fstack textarea{height:150px;resize:vertical}
+.fstack select option{background:var(--surface2)}
+.map-ph{margin-top:2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;height:180px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:0.88rem;position:relative;overflow:hidden}
+.map-ph::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.04) 1px,transparent 1px);background-size:30px 30px}
+.map-inner{position:relative;text-align:center}
+.map-inner span{display:block;font-size:1.9rem;margin-bottom:0.4rem}
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:3rem 3.5rem}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.2rem;padding-bottom:2.2rem;border-bottom:1px solid var(--border)}
+.foot-brand .logo{font-size:1.3rem;display:inline-block;margin-bottom:0.9rem}
+.foot-brand p{color:var(--muted);font-size:0.87rem;line-height:1.8;max-width:260px}
+.foot-col h4{font-family:'Syne',sans-serif;font-size:0.76rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1.1rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.foot-col ul a{color:var(--muted);text-decoration:none;font-size:0.88rem;transition:color 0.2s;cursor:pointer}
+.foot-col ul a:hover{color:var(--text)}
+.foot-bot{display:flex;justify-content:space-between;align-items:center}
+.foot-bot p{color:var(--muted);font-size:0.82rem}
+.foot-legal{display:flex;gap:1.4rem}
+.foot-legal a{color:var(--muted);font-size:0.82rem;text-decoration:none;cursor:pointer}
+.foot-legal a:hover{color:var(--accent)}
+/* CTA BANNER */
+.cta-band{background:linear-gradient(135deg,rgba(0,229,255,0.07),rgba(124,58,237,0.07));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5.5rem 3.5rem;text-align:center}
+.cta-band h2{margin-bottom:1rem}
+.cta-band p{color:var(--muted);margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+/* FADE */
+.fi{opacity:0;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fi.v{opacity:1;transform:none}
+/* PAGE HERO */
+.phero{padding:8.5rem 3.5rem 5rem;background:var(--bg);position:relative;overflow:hidden}
+.phero .hero-grid{position:absolute;inset:0}
+.phero .hero-glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(0,229,255,0.10) 0%,rgba(124,58,237,0.06) 40%,transparent 70%);pointer-events:none}
+.phero-inner{position:relative;max-width:700px}
+.phero h1{font-size:clamp(2.2rem,4.5vw,3.8rem)}
+/* MOBILE */
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(3,7,18,0.98);padding:1.5rem;gap:1.2rem;border-bottom:1px solid var(--border)}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .nav-cta{display:none}
+  .sec,.phero,.hero{padding:5rem 1.5rem 3rem}
+  .grid3,.grid2,.grid4,.case-body,.contact-grid,.foot-top,.frow{grid-template-columns:1fr}
+  .hero-stats{flex-wrap:wrap;gap:1.5rem}
+  .case-head{flex-direction:column;gap:1rem}
+  .foot-bot{flex-direction:column;gap:1rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="logo" onclick="go('home')">Tech<span>Flow</span></a>
+  <ul class="nav-links" id="navlinks">
+    <li><a onclick="go('home')" data-p="home">Home</a></li>
+    <li><a onclick="go('solutions')" data-p="solutions">Solutions</a></li>
+    <li><a onclick="go('cases')" data-p="cases">Case Studies</a></li>
+    <li><a onclick="go('industries')" data-p="industries">Industries</a></li>
+    <li><a onclick="go('about')" data-p="about">About</a></li>
+    <li><a onclick="go('leadership')" data-p="leadership">Leadership</a></li>
+    <li><a onclick="go('careers')" data-p="careers">Careers</a></li>
+    <li><a onclick="go('insights')" data-p="insights">Insights</a></li>
+    <li><a onclick="go('contact')" data-p="contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="go('contact')">Request Demo</button>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ═══════════════════ PAGE: HOME ═══════════════════ -->
+<div class="page active" id="page-home">
+<div class="hero">
+  <div class="hero-grid"></div><div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag">AI-Powered Digital Transformation</div>
+    <h1>Enterprise Solutions That Drive <em>Measurable Growth</em></h1>
+    <p style="font-size:1.1rem;color:var(--muted);max-width:620px;margin-bottom:2.3rem;line-height:1.8">TechFlow Solutions delivers cutting-edge AI and digital transformation services to Fortune 500 companies, mid-market enterprises, and high-growth organizations. Accelerate innovation, optimize operations, and unlock competitive advantage.</p>
+    <div class="hero-btns">
+      <button class="btn" onclick="go('solutions')">Explore Our Solutions →</button>
+      <button class="btn-g" onclick="go('cases')">View Success Stories</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">500+</div><div class="stat-l">Enterprise Clients Worldwide</div></div>
+      <div><div class="stat-n">85%</div><div class="stat-l">Average ROI Improvement</div></div>
+      <div><div class="stat-n">24/7</div><div class="stat-l">Dedicated Support Teams</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="sec sec-surface">
+  <div class="tag">Core Capabilities</div>
+  <h2>Comprehensive Solutions for Modern Enterprise</h2>
+  <p class="sub">Integrated AI, cloud infrastructure, and data analytics platforms designed to scale with your organization and deliver sustainable competitive advantage.</p>
+  <div class="grid3">
+    <div class="vcard fi"><span class="vicon">🚀</span><h3>AI & Automation</h3><p>Intelligent automation platforms that streamline workflows, reduce operational costs, and accelerate decision-making across your entire organization.</p></div>
+    <div class="vcard fi"><span class="vicon">☁️</span><h3>Cloud Infrastructure</h3><p>Secure, scalable cloud solutions built on industry-leading platforms with enterprise-grade compliance, security, and disaster recovery.</p></div>
+    <div class="vcard fi"><span class="vicon">📊</span><h3>Data Analytics</h3><p>Advanced analytics and business intelligence that transform raw data into actionable insights, enabling data-driven strategic decisions.</p></div>
+  </div>
+</div>
+
+<div class="sec sec-bg">
+  <div class="tag">Proven Impact</div>
+  <h2>Real Results. Real Metrics. Real Growth.</h2>
+  <p class="sub">Our solutions have delivered measurable business outcomes across diverse industries, with average implementation times of 6-12 weeks and ROI realization within the first year.</p>
+  <div class="fi" onclick="go('cases')">
+    <div class="ct-item"><div class="ct-stat">85%</div><div><div class="ct-title">Operational Efficiency Gains</div><div class="ct-desc">Process automation reducing manual work across finance, HR, and operations</div></div><span class="ct-arrow">→</span></div>
+    <div class="ct-item"><div class="ct-stat">320%</div><div><div class="ct-title">Average Cost Savings</div><div class="ct-desc">Direct savings through automation, cloud optimization, and resource efficiency</div></div><span class="ct-arrow">→</span></div>
+    <div class="ct-item"><div class="ct-stat">42%</div><div><div class="ct-title">Time-to-Market Acceleration</div><div class="ct-desc">Faster product launches and service deployments through streamlined processes</div></div><span class="ct-arrow">→</span></div>
+  </div>
+  <div style="margin-top:2rem"><button class="btn" onclick="go('cases')">Explore Full Case Studies →</button></div>
+</div>
+
+<div class="cta-band">
+  <h2>Transform Your Enterprise Today</h2>
+  <p>Schedule a consultation with our strategy team to explore how TechFlow Solutions can accelerate your digital transformation journey.</p>
+  <div class="cta-btns"><button class="btn" onclick="go('contact')">Request Consultation →</button><button class="btn-g" onclick="go('solutions')">View Service Tiers</button></div>
+</div>
+
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand"><a class="logo" onclick="go('home')">Tech<span>Flow</span></a><p>Enterprise AI and digital transformation partner for Fortune 500, mid-market, and high-growth companies worldwide.</p></div>
+    <div class="foot-col"><h4>Company</h4><ul><li><a onclick="go('about')">About Us</a></li><li><a onclick="go('leadership')">Leadership</a></li><li><a onclick="go('careers')">Careers</a></li><li><a onclick="go('insights')">Research & Insights</a></li></ul></div>
+    <div class="foot-col"><h4>Services</h4><ul><li><a onclick="go('solutions')">AI Solutions</a></li><li><a onclick="go('solutions')">Cloud Services</a></li><li><a onclick="go('solutions')">Data Analytics</a></li><li><a onclick="go('solutions')">Consulting</a></li></ul></div>
+    <div class="foot-col"><h4>Contact</h4><ul><li><a>New York, USA</a></li><li><a href="mailto:hello@techflow.com">hello@techflow.com</a></li><li><a href="tel:+1-800-TECHFLOW">+1 (800) TECHFLOW</a></li><li><a onclick="go('contact')">Get in Touch</a></li></ul></div>
+  </div>
+  <div class="foot-bot"><p>© 2025 TechFlow Solutions Inc. All rights reserved.</p><div class="foot-legal"><a>Privacy Policy</a><a>Terms of Service</a><a>Security</a></div></div>
+</footer>
+</div>
+
+<!-- ═══════════════════ PAGE: SOLUTIONS ═══════════════════ -->
+<div class="page" id="page-solutions">
+<div class="phero">
+  <div class="hero-grid"></div><div class="hero-glow"></div>
+  <div class="phero-inner">
+    <div class="tag">Solutions Suite</div>
+    <h1>Enterprise-Grade Technology <em>Built to Scale</em></h1>
+    <p class="sub">Comprehensive solutions designed for enterprise complexity, scalability, and compliance. From implementation to ongoing optimization, we own your success.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap"><button class="btn" onclick="go('contact')">Schedule Consultation →</button><button class="btn-g" onclick="go('cases')">View Implementation Examples</button></div>
+  </div>
+</div>
+
+<div class="sec sec-surface">
+  <div class="tag">Integrated Platform</div>
+  <h2>Complete Service Portfolio</h2>
+  <p class="sub">Four primary service lines that work together seamlessly to drive comprehensive digital transformation and sustainable competitive advantage.</p>
+  <div class="svc-grid">
+    <div class="svc-card fi"><div class="svc-icon">🤖</div><h3>AI & Machine Learning</h3><p>Custom ML models, predictive analytics, and intelligent automation platforms tailored to your specific business requirements and data infrastructure.</p></div>
+    <div class="svc-card fi"><div class="svc-icon">☁️</div><h3>Cloud Architecture</h3><p>Strategic cloud migration, infrastructure optimization, multi-cloud management, and disaster recovery solutions with enterprise-grade compliance.</p></div>
+    <div class="svc-card fi"><div class="svc-icon">📈</div><h3>Business Intelligence</h3><p>Advanced analytics platforms, real-time dashboards, and data warehousing solutions that transform data into strategic competitive advantage.</p></div>
+    <div class="svc-card fi"><div class="svc-icon">🔧</div><h3>Integration Services</h3><p>Seamless integration of new systems with legacy infrastructure. API development, data migration, and comprehensive system modernization.</p></div>
+  </div>
+</div>
+
+<div class="sec sec-bg">
+  <div class="tag">Engagement Models</div>
+  <h2>Flexible Partnership Structures</h2>
+  <p class="sub">We tailor our engagement model to match your organizational structure, timeline, and budget while ensuring consistent delivery of strategic value.</p>
+  <div class="grid4">
+    <div class="eng-card fi"><span class="eng-num">01 — Strategic</span><h3>Strategic Consulting</h3><p>Executive advisory and roadmap development. Identify high-impact transformation opportunities aligned with your business strategy.</p></div>
+    <div class="eng-card fi"><span class="eng-num">02 — Project</span><h3>Project Implementation</h3><p>Fixed-scope engagements with defined timelines and deliverables. Full project lifecycle management with dedicated team assignment.</p></div>
+    <div class="eng-card fi"><span class="eng-num">03 — Managed</span><h3>Managed Services</h3><p>End-to-end platform management including deployment, monitoring, maintenance, and continuous optimization. Peace of mind at scale.</p></div>
+    <div class="eng-card fi"><span class="eng-num">04 — Staff Aug</span><h3>Team Augmentation</h3><p>Extend your internal team with specialized engineers and architects. Flexible capacity for ongoing projects and innovation initiatives.</p></div>
+  </div>
+  <div style="margin-top:2.2rem"><button class="btn" onclick="go('contact')">Schedule Consultation →</button></div>
+</div>
+
+<div class="sec sec-surface" style="background:linear-gradient(135deg,rgba(0,229,255,0.06),rgba(124,58,237,0.06));border-top:1px solid var(--border)">
+  <div class="tag">Why TechFlow</div>
+  <h2>Strategic Partnership Advantages</h2>
+  <div class="grid2">
+    <div class="why-card fi"><span class="why-icon">✓</span><div><h3>Proven Expertise</h3><p>15+ years delivering enterprise transformation. Industry recognition and partnerships with leading technology providers globally.</p></div></div>
+    <div class="why-card fi"><span class="why-icon">✓</span><div><h3>Results-Oriented</h3><p>We measure success by your outcomes. Average ROI within 12 months with transparent metrics and regular performance reporting.</p></div></div>
+    <div class="why-card fi"><span class="why-icon">✓</span><div><h3>Security First</h3><p>Enterprise-grade security, compliance certifications (ISO 27001, SOC 2), and dedicated security architecture for regulated industries.</p></div></div>
+    <div class="why-card fi"><span class="why-icon">✓</span><div><h3>Total Ownership</h3><p>From strategy through implementation to ongoing optimization. Your success is our success. We remain invested long-term.</p></div></div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand"><a class="logo" onclick="go('home')">Tech<span>Flow</span></a><p>Enterprise-grade digital transformation solutions.</p></div>
+    <div class="foot-col"><h4>Pages</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('cases')">Case Studies</a></li><li><a onclick="go('industries')">Industries</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div>
+    <div class="foot-col"><h4>Company</h4><ul><li><a onclick="go('about')">About</a></li><li><a onclick="go('leadership')">Leadership</a></li><li><a onclick="go('careers')">Careers</a></li><li><a onclick="go('insights')">Research</a></li></ul></div>
+    <div class="foot-col"><h4>Contact</h4><ul><li><a>New York, USA</a></li><li><a href="mailto:hello@techflow.com">hello@techflow.com</a></li></ul></div>
+  </div>
+  <div class="foot-bot"><p>© 2025 TechFlow Solutions Inc. All rights reserved.</p><div class="foot-legal"><a>Privacy Policy</a><a>Terms of Service</a></div></div>
+</footer>
+</div>
+
+<!-- ═══════════════════ PAGE: CASE STUDIES ═══════════════════ -->
+<div class="page" id="page-cases">
+<div class="phero">
+  <div class="hero-grid"></div><div class="hero-glow"></div>
+  <div class="phero-inner">
+    <div class="tag">Case Studies</div>
+    <h1>Transformation in Action — <em>Enterprise Success Stories</em></h1>
+    <p class="sub">Proven implementations delivering measurable business impact across diverse industries and organizational complexities. Real deployments. Real results.</p>
+  </div>
+</div>
+
+<div class="sec sec-surface">
+  <div class="tag">Success Stories</div>
+  <h2>Enterprise Transformations</h2>
+
+  <div class="case-full fi">
+    <div class="case-head">
+      <div class="case-big-n">320%</div>
+      <div><h3>Financial Services AI Platform</h3><p>Enterprise automation platform · $12M annual savings · Global banking organization</p></div>
+    </div>
+    <div class="case-body">
+      <div class="case-sec"><span class="case-lbl">Challenge</span><p>Legacy systems, manual processes, high compliance burden. Processing thousands of transactions daily with significant operational overhead and error rates impacting customer satisfaction.</p></div>
+      <div class="case-sec"><span class="case-lbl">Solution</span><p>Deployed custom AI platform integrating transaction processing, fraud detection, compliance monitoring, and customer support automation. Orchestrated across existing banking infrastructure with zero downtime.</p></div>
+      <div class="case-sec"><span class="case-lbl">Results</span><ul class="res-list"><li>320% ROI within first 18 months</li><li>$12M annual operational savings</li><li>99.99% system uptime achieved</li><li>Fraud detection improved 45%</li><li>Customer satisfaction up 38%</li></ul></div>
+    </div>
+  </div>
+
+  <div class="case-full fi">
+    <div class="case-head">
+      <div class="case-big-n">85%</div>
+      <div><h3>Healthcare Data Analytics Transformation</h3><p>Advanced analytics · Patient insights · Regional healthcare network</p></div>
+    </div>
+    <div class="case-body">
+      <div class="case-sec"><span class="case-lbl">Challenge</span><p>Siloed data across multiple systems, limited analytics capability, and inability to identify operational inefficiencies. Poor patient outcomes tracking and resource allocation challenges.</p></div>
+      <div class="case-sec"><span class="case-lbl">Solution</span><p>Built comprehensive data warehouse with advanced analytics platform. Integrated patient records, operational data, and financial systems. Deployed ML models for predictive patient outcomes and resource optimization.</p></div>
+      <div class="case-sec"><span class="case-lbl">Results</span><ul class="res-list"><li>85% reduction in admin burden</li><li>Patient readmission rates down 29%</li><li>Operational efficiency improved 42%</li><li>Better resource allocation</li><li>Staff satisfaction up 35%</li></ul></div>
+    </div>
+  </div>
+
+  <div class="case-full fi">
+    <div class="case-head">
+      <div class="case-big-n">220%</div>
+      <div><h3>Retail E-Commerce Platform Modernization</h3><p>Cloud migration · AI personalization · Multi-channel retail leader</p></div>
+    </div>
+    <div class="case-body">
+      <div class="case-sec"><span class="case-lbl">Challenge</span><p>Monolithic on-premise system limiting scalability. Peak season performance issues, no personalization engine, and inability to meet omnichannel customer expectations rapidly.</p></div>
+      <div class="case-sec"><span class="case-lbl">Solution</span><p>Migrated to cloud-native microservices architecture. Deployed AI-powered personalization engine with real-time recommendations. Integrated mobile, web, and physical store experiences.</p></div>
+      <div class="case-sec"><span class="case-lbl">Results</span><ul class="res-list"><li>220% increase in transaction capacity</li><li>System response time 10x faster</li><li>Conversion rates improved 34%</li><li>Customer engagement +52%</li><li>Infrastructure costs reduced 38%</li></ul></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:3rem"><button class="btn" onclick="go('contact')">Start Your Transformation →</button></div>
+</div>
+
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand"><a class="logo" onclick="go('home')">Tech<span>Flow</span></a><p>Enterprise AI and digital transformation solutions.</p></div>
+    <div class="foot-col"><h4>Pages</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('solutions')">Solutions</a></li><li><a onclick="go('industries')">Industries</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div>
+    <div class="foot-col"><h4>Company</h4><ul><li><a onclick="go('about')">About</a></li><li><a onclick="go('leadership')">Leadership</a></li><li><a onclick="go('careers')">Careers</a></li><li><a onclick="go('insights')">Research</a></li></ul></div>
+    <div class="foot-col"><h4>Contact</h4><ul><li><a>New York, USA</a></li><li><a href="mailto:hello@techflow.com">hello@techflow.com</a></li></ul></div>
+  </div>
+  <div class="foot-bot"><p>© 2025 TechFlow Solutions Inc. All rights reserved.</p><div class="foot-legal"><a>Privacy Policy</a><a>Terms of Service</a></div></div>
+</footer>
+</div>
+
+<!-- ═══════════════════ PAGE: INDUSTRIES ═══════════════════ -->
+<div class="page" id="page-industries">
+<div class="phero">
+  <div class="hero-grid"></div><div class="hero-glow"></div>
+  <div class="phero-inner">
+    <div class="tag">Industries</div>
+    <h1>Specialized Expertise Across <em>Every Sector</em></h1>
+    <p class="sub">Deep domain knowledge across financial services, healthcare, retail, manufacturing, and more. We understand your industry's unique challenges and regulatory landscape.</p>
+  </div>
+</div>
+
+<div class="sec sec-surface">
+  <div class="tag">Industry Expertise</div>
+  <h2>Vertical-Specific Solutions</h2>
+  <div class="grid3">
+    <div class="ind-card fi">
+      <div class="ind-top"><span class="ind-icon">🏦</span><div><h3>Financial Services</h3></div></div>
+      <p>AI-powered risk assessment, fraud detection, compliance automation, and customer analytics for banks, insurance, and fintech organizations.</p>
+      <ul class="ind-bul"><li>Trading automation</li><li>Risk modeling</li><li>Compliance automation</li><li>Customer intelligence</li></ul>
+    </div>
+    <div class="ind-card fi">
+      <div class="ind-top"><span class="ind-icon">🏥</span><div><h3>Healthcare</h3></div></div>
+      <p>Patient data analytics, operational efficiency, predictive diagnostics, and clinical decision support for hospital networks and healthcare providers.</p>
+      <ul class="ind-bul"><li>Patient analytics</li><li>Treatment optimization</li><li>Claims processing</li><li>Care coordination</li></ul>
+    </div>
+    <div class="ind-card fi">
+      <div class="ind-top"><span class="ind-icon">🛍️</span><div><h3>Retail & E-Commerce</h3></div></div>
+      <p>Personalization engines, demand forecasting, inventory optimization, and omnichannel integration for retail and e-commerce enterprises.</p>
+      <ul class="ind-bul"><li>Personalization</li><li>Demand forecasting</li><li>Inventory optimization</li><li>Customer insights</li></ul>
+    </div>
+    <div class="ind-card fi">
+      <div class="ind-top"><span class="ind-icon">🏭</span><div><h3>Manufacturing</h3></div></div>
+      <p>Predictive maintenance, supply chain optimization, quality control, and production analytics for industrial and manufacturing organizations.</p>
+      <ul class="ind-bul"><li>Predictive maintenance</li><li>Supply chain</li><li>Quality assurance</li><li>Production optimization</li></ul>
+    </div>
+    <div class="ind-card fi">
+      <div class="ind-top"><span class="ind-icon">📱</span><div><h3>Technology</h3></div></div>
+      <p>SaaS optimization, platform modernization, infrastructure scaling, and cloud-native architecture for technology companies and digital natives.</p>
+      <ul class="ind-bul"><li>Platform scaling</li><li>DevOps optimization</li><li>Microservices</li><li>Infrastructure</li></ul>
+    </div>
+    <div class="ind-card fi">
+      <div class="ind-top"><span class="ind-icon">⚡</span><div><h3>Energy & Utilities</h3></div></div>
+      <p>Smart grid optimization, predictive analytics, regulatory compliance, and operational efficiency for energy and utility providers.</p>
+      <ul class="ind-bul"><li>Grid optimization</li><li>Demand forecasting</li><li>Compliance</li><li>Asset management</li></ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand"><a class="logo" onclick="go('home')">Tech<span>Flow</span></a><p>Enterprise AI and digital transformation solutions.</p></div>
+    <div class="foot-col"><h4>Pages</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('solutions')">Solutions</a></li><li><a onclick="go('cases')">Case Studies</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div>
+    <div class="foot-col"><h4>Company</h4><ul><li><a onclick="go('about')">About</a></li><li><a onclick="go('leadership')">Leadership</a></li><li><a onclick="go('careers')">Careers</a></li><li><a onclick="go('insights')">Research</a></li></ul></div>
+    <div class="foot-col"><h4>Contact</h4><ul><li><a>New York, USA</a></li><li><a href="mailto:hello@techflow.com">hello@techflow.com</a></li></ul></div>
+  </div>
+  <div class="foot-bot"><p>© 2025 TechFlow Solutions Inc. All rights reserved.</p><div class="foot-legal"><a>Privacy Policy</a><a>Terms of Service</a></div></div>
+</footer>
+</div>
+
+<!-- ═══════════════════ PAGE: ABOUT ═══════════════════ -->
+<div class="page" id="page-about">
+<div class="phero">
+  <div class="hero-grid"></div><div class="hero-glow"></div>
+  <div class="phero-inner">
+    <div class="tag">About Us</div>
+    <h1>Enterprise Transformation <em>Through Technology</em></h1>
+    <p class="sub">Since 2009, TechFlow Solutions has partnered with Fortune 500 companies to navigate digital transformation, optimize operations, and unlock competitive advantage through technology.</p>
+  </div>
+</div>
+
+<div class="sec sec-surface">
+  <div class="tag">Our Story</div>
+  <h2>Building Tomorrow's Enterprise</h2>
+  <p class="sub" style="max-width:800px">TechFlow was founded on a simple belief: technology should empower organizations, not constrain them. Over 15 years, we've built deep expertise in enterprise transformation, working with some of the world's most complex organizations to modernize infrastructure, automate operations, and leverage AI for competitive advantage.</p>
+  
+  <div class="grid2" style="margin-top:3rem;gap:3rem">
+    <div>
+      <h3 style="margin-bottom:1rem">Our Mission</h3>
+      <p style="color:var(--muted);line-height:1.9">To deliver transformative technology solutions that accelerate enterprise growth, operational efficiency, and innovation. We measure success by our clients' outcomes.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:1rem">Our Values</h3>
+      <ul class="ind-bul" style="margin-bottom:0">
+        <li>Client-first partnership approach</li>
+        <li>Technical excellence and innovation</li>
+        <li>Transparency and accountability</li>
+        <li>Sustainable, long-term impact</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid4" style="margin-top:4rem">
+    <div><div class="stat-n">500+</div><div class="stat-l" style="color:var(--text)">Enterprise Clients</div></div>
+    <div><div class="stat-n">15+</div><div class="stat-l" style="color:var(--text)">Years Experience</div></div>
+    <div><div class="stat-n">$2B+</div><div class="stat-l" style="color:var(--text)">Client Value Created</div></div>
+    <div><div class="stat-n">6</div><div class="stat-l" style="color:var(--text)">Global Offices</div></div>
+  </div>
+</div>
+
+<div class="cta-band">
+  <h2>Ready to Partner With Us?</h2>
+  <p>Let's explore how TechFlow Solutions can accelerate your digital transformation journey.</p>
+  <div class="cta-btns"><button class="btn" onclick="go('contact')">Schedule Consultation →</button><button class="btn-g" onclick="go('solutions')">View Service Portfolio</button></div>
+</div>
+
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand"><a class="logo" onclick="go('home')">Tech<span>Flow</span></a><p>Enterprise AI and digital transformation solutions.</p></div>
+    <div class="foot-col"><h4>Pages</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('solutions')">Solutions</a></li><li><a onclick="go('cases')">Case Studies</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div>
+    <div class="foot-col"><h4>Company</h4><ul><li><a onclick="go('about')">About</a></li><li><a onclick="go('leadership')">Leadership</a></li><li><a onclick="go('careers')">Careers</a></li><li><a onclick="go('insights')">Research</a></li></ul></div>
+    <div class="foot-col"><h4>Contact</h4><ul><li><a>New York, USA</a></li><li><a href="mailto:hello@techflow.com">hello@techflow.com</a></li></ul></div>
+  </div>
+  <div class="foot-bot"><p>© 2025 TechFlow Solutions Inc. All rights reserved.</p><div class="foot-legal"><a>Privacy Policy</a><a>Terms of Service</a></div></div>
+</footer>
+</div>
+
+<!-- ═══════════════════ PAGE: LEADERSHIP ═══════════════════ -->
+<div class="page" id="page-leadership">
+<div class="phero">
+  <div class="hero-grid"></div><div class="hero-glow"></div>
+  <div class="phero-inner">
+    <div class="tag">Leadership Team</div>
+    <h1>Visionary Leaders Driving <em>Enterprise Innovation</em></h1>
+    <p class="sub">Our executive team brings combined 150+ years of enterprise technology experience, with track records of building and scaling world-class organizations.</p>
+  </div>
+</div>
+
+<div class="sec sec-surface">
+  <div class="tag">Executive Leadership</div>
+  <h2>Meet Our Team</h2>
+  <div class="grid3">
+    <div class="leader-card fi">
+      <div class="leader-photo">👨‍💼</div>
+      <div class="leader-body">
+        <h3>James Richardson</h3>
+        <span class="leader-title">Chief Executive Officer</span>
+        <p>15+ years leading enterprise transformation at Fortune 500 tech and financial services companies. MBA Stanford GSB.</p>
+        <div class="cred-wrap">
+          <div class="cred">Strategy</div>
+          <div class="cred">M&A</div>
+          <div class="cred">Operations</div>
+        </div>
+      </div>
+    </div>
+    <div class="leader-card fi">
+      <div class="leader-photo">👩‍💻</div>
+      <div class="leader-body">
+        <h3>Dr. Sophia Chen</h3>
+        <span class="leader-title">Chief Technology Officer</span>
+        <p>AI researcher and systems architect with 12 years building scalable infrastructure at major tech companies.</p>
+        <div class="cred-wrap">
+          <div class="cred">AI/ML</div>
+          <div class="cred">Cloud</div>
+          <div class="cred">Architecture</div>
+        </div>
+      </div>
+    </div>
+    <div class="leader-card fi">
+      <div class="leader-photo">👨‍🔬</div>
+      <div class="leader-body">
+        <h3>Michael Torres</h3>
+        <span class="leader-title">Chief Operating Officer</span>
+        <p>Operations strategist with extensive experience scaling service delivery across global enterprise organizations.</p>
+        <div class="cred-wrap">
+          <div class="cred">Operations</div>
+          <div class="cred">Delivery</div>
+          <div class="cred">Growth</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand"><a class="logo" onclick="go('home')">Tech<span>Flow</span></a><p>Enterprise AI and digital transformation solutions.</p></div>
+    <div class="foot-col"><h4>Pages</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('solutions')">Solutions</a></li><li><a onclick="go('cases')">Case Studies</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div>
+    <div class="foot-col"><h4>Company</h4><ul><li><a onclick="go('about')">About</a></li><li><a onclick="go('leadership')">Leadership</a></li><li><a onclick="go('careers')">Careers</a></li><li><a onclick="go('insights')">Research</a></li></ul></div>
+    <div class="foot-col"><h4>Contact</h4><ul><li><a>New York, USA</a></li><li><a href="mailto:hello@techflow.com">hello@techflow.com</a></li></ul></div>
+  </div>
+  <div class="foot-bot"><p>© 2025 TechFlow Solutions Inc. All rights reserved.</p><div class="foot-legal"><a>Privacy Policy</a><a>Terms of Service</a></div></div>
+</footer>
+</div>
+
+<!-- ═══════════════════ PAGE: CAREERS ═══════════════════ -->
+<div class="page" id="page-careers">
+<div class="phero">
+  <div class="hero-grid"></div><div class="hero-glow"></div>
+  <div class="phero-inner">
+    <div class="tag">Careers</div>
+    <h1>Join a Team Transforming <em>Enterprise Technology</em></h1>
+    <p class="sub">Build your career solving complex problems for the world's leading organizations. We invest in our people, foster innovation, and create lasting impact.</p>
+  </div>
+</div>
+
+<div class="sec sec-surface">
+  <div class="tag">Why Join TechFlow</div>
+  <h2>Culture of Excellence</h2>
+  <div class="grid4">
+    <div class="perk-card fi"><span class="perk-icon">📈</span><h4>Career Growth</h4><p>Continuous learning, mentorship from industry leaders, and clear paths to senior roles.</p></div>
+    <div class="perk-card fi"><span class="perk-icon">🌍</span><h4>Global Impact</h4><p>Work on transformative projects with Fortune 500 companies across industries worldwide.</p></div>
+    <div class="perk-card fi"><span class="perk-icon">💼</span><h4>Competitive Benefits</h4><p>Comprehensive health coverage, competitive salary, stock options, and flexible working arrangements.</p></div>
+    <div class="perk-card fi"><span class="perk-icon">🎯</span><h4>Innovation First</h4><p>Cutting-edge technology stack, R&D budget, and time for personal projects and learning.</p></div>
+  </div>
+</div>
+
+<div class="sec sec-bg">
+  <div class="tag">Open Positions</div>
+  <h2>Now Hiring</h2>
+  <div class="fi">
+    <div class="role-item">
+      <div class="role-info">
+        <h4>Senior AI Engineer</h4>
+        <p>San Francisco, CA · Full-Time</p>
+      </div>
+      <div class="role-tags">
+        <span class="rtag">ML</span>
+        <span class="rtag">Python</span>
+        <span class="rtag">5+ years</span>
+      </div>
+      <button class="role-apply" onclick="alert('Application form coming soon')">View Role</button>
+    </div>
+    <div class="role-item">
+      <div class="role-info">
+        <h4>Cloud Solutions Architect</h4>
+        <p>New York, NY · Full-Time</p>
+      </div>
+      <div class="role-tags">
+        <span class="rtag">AWS</span>
+        <span class="rtag">Azure</span>
+        <span class="rtag">7+ years</span>
+      </div>
+      <button class="role-apply" onclick="alert('Application form coming soon')">View Role</button>
+    </div>
+    <div class="role-item">
+      <div class="role-info">
+        <h4>Implementation Manager</h4>
+        <p>Chicago, IL · Full-Time</p>
+      </div>
+      <div class="role-tags">
+        <span class="rtag">Project Mgmt</span>
+        <span class="rtag">Enterprise</span>
+        <span class="rtag">5+ years</span>
+      </div>
+      <button class="role-apply" onclick="alert('Application form coming soon')">View Role</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand"><a class="logo" onclick="go('home')">Tech<span>Flow</span></a><p>Enterprise AI and digital transformation solutions.</p></div>
+    <div class="foot-col"><h4>Pages</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('solutions')">Solutions</a></li><li><a onclick="go('cases')">Case Studies</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div>
+    <div class="foot-col"><h4>Company</h4><ul><li><a onclick="go('about')">About</a></li><li><a onclick="go('leadership')">Leadership</a></li><li><a onclick="go('careers')">Careers</a></li><li><a onclick="go('insights')">Research</a></li></ul></div>
+    <div class="foot-col"><h4>Contact</h4><ul><li><a>New York, USA</a></li><li><a href="mailto:hello@techflow.com">hello@techflow.com</a></li></ul></div>
+  </div>
+  <div class="foot-bot"><p>© 2025 TechFlow Solutions Inc. All rights reserved.</p><div class="foot-legal"><a>Privacy Policy</a><a>Terms of Service</a></div></div>
+</footer>
+</div>
+
+<!-- ═══════════════════ PAGE: INSIGHTS ═══════════════════ -->
+<div class="page" id="page-insights">
+<div class="phero">
+  <div class="hero-grid"></div><div class="hero-glow"></div>
+  <div class="phero-inner">
+    <div class="tag">Research & Insights</div>
+    <h1>Industry Trends & <em>Digital Transformation Guidance</em></h1>
+    <p class="sub">Stay informed with our latest research, industry analysis, and strategic insights on enterprise technology and digital transformation.</p>
+  </div>
+</div>
+
+<div class="sec sec-surface">
+  <div class="tag">Latest Articles</div>
+  <h2>Featured Insights</h2>
+  <div class="grid3">
+    <div class="blog-card fi">
+      <div class="blog-thumb">📊<span class="blog-cat">RESEARCH</span></div>
+      <div class="blog-body">
+        <div class="blog-meta">March 2025 · 8 min read</div>
+        <h3>The State of Enterprise AI: 2025 Benchmark Report</h3>
+        <p>Latest research on AI adoption trends, ROI metrics, and implementation challenges across 500+ enterprises globally.</p>
+        <button class="blog-read" onclick="alert('Full article coming soon')">Read Article →</button>
+      </div>
+    </div>
+    <div class="blog-card fi">
+      <div class="blog-thumb">☁️<span class="blog-cat">STRATEGY</span></div>
+      <div class="blog-body">
+        <div class="blog-meta">February 2025 · 6 min read</div>
+        <h3>Multi-Cloud Strategy: Framework for Enterprise Leaders</h3>
+        <p>How to evaluate, implement, and optimize multi-cloud infrastructure for maximum agility and cost efficiency.</p>
+        <button class="blog-read" onclick="alert('Full article coming soon')">Read Article →</button>
+      </div>
+    </div>
+    <div class="blog-card fi">
+      <div class="blog-thumb">🔒<span class="blog-cat">SECURITY</span></div>
+      <div class="blog-body">
+        <div class="blog-meta">January 2025 · 7 min read</div>
+        <h3>Enterprise Security in the Age of AI</h3>
+        <p>Emerging security challenges with AI adoption and best practices for maintaining compliance and data protection.</p>
+        <button class="blog-read" onclick="alert('Full article coming soon')">Read Article →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nl-box" style="margin-top:4rem">
+    <h3>Stay Updated</h3>
+    <p>Subscribe to receive our latest insights, research reports, and industry analysis delivered to your inbox.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="Enter your email">
+      <button class="btn">Subscribe</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand"><a class="logo" onclick="go('home')">Tech<span>Flow</span></a><p>Enterprise AI and digital transformation solutions.</p></div>
+    <div class="foot-col"><h4>Pages</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('solutions')">Solutions</a></li><li><a onclick="go('cases')">Case Studies</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div>
+    <div class="foot-col"><h4>Company</h4><ul><li><a onclick="go('about')">About</a></li><li><a onclick="go('leadership')">Leadership</a></li><li><a onclick="go('careers')">Careers</a></li><li><a onclick="go('insights')">Research</a></li></ul></div>
+    <div class="foot-col"><h4>Contact</h4><ul><li><a>New York, USA</a></li><li><a href="mailto:hello@techflow.com">hello@techflow.com</a></li></ul></div>
+  </div>
+  <div class="foot-bot"><p>© 2025 TechFlow Solutions Inc. All rights reserved.</p><div class="foot-legal"><a>Privacy Policy</a><a>Terms of Service</a></div></div>
+</footer>
+</div>
+
+<!-- ═══════════════════ PAGE: CONTACT ═══════════════════ -->
+<div class="page" id="page-contact">
+<div class="phero">
+  <div class="hero-grid"></div><div class="hero-glow"></div>
+  <div class="phero-inner">
+    <div class="tag">Get In Touch</div>
+    <h1>Let's Discuss Your <em>Transformation Roadmap</em></h1>
+    <p class="sub">Schedule a consultation with our strategy team to explore how TechFlow Solutions can drive growth and innovation for your organization.</p>
+  </div>
+</div>
+
+<div class="sec sec-surface">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Contact Information</h3>
+      <p>Reach out to our team to discuss your specific requirements, timeline, and goals. We'll provide a customized proposal within 2 business days.</p>
+      
+      <div class="ci-item">
+        <div class="ci-box">📍</div>
+        <div>
+          <div class="ci-lbl">Headquarters</div>
+          <div class="ci-val">123 Tech Avenue, New York, NY 10001</div>
+        </div>
+      </div>
+      
+      <div class="ci-item">
+        <div class="ci-box">📞</div>
+        <div>
+          <div class="ci-lbl">Phone</div>
+          <div class="ci-val"><a href="tel:+18008324356">+1 (800) TECHFLOW</a></div>
+        </div>
+      </div>
+      
+      <div class="ci-item">
+        <div class="ci-box">✉️</div>
+        <div>
+          <div class="ci-lbl">Email</div>
+          <div class="ci-val"><a href="mailto:hello@techflow.com">hello@techflow.com</a></div>
+        </div>
+      </div>
+
+      <div class="ci-item">
+        <div class="ci-box">🕐</div>
+        <div>
+          <div class="ci-lbl">Business Hours</div>
+          <div class="ci-val">Monday - Friday: 9 AM - 6 PM EST</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cf-box">
+      <h3>Schedule a Consultation</h3>
+      <p>Tell us about your organization and challenges. Our team will respond within one business day to discuss next steps.</p>
+      <form class="fstack" onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+        <div class="frow">
+          <input type="text" placeholder="First Name" required>
+          <input type="text" placeholder="Last Name" required>
+        </div>
+        <input type="email" placeholder="Company Email" required>
+        <input type="text" placeholder="Company Name" required>
+        <select required>
+          <option value="">Select Your Industry</option>
+          <option value="finance">Financial Services</option>
+          <option value="healthcare">Healthcare</option>
+          <option value="retail">Retail & E-Commerce</option>
+          <option value="manufacturing">Manufacturing</option>
+          <option value="tech">Technology</option>
+          <option value="other">Other</option>
+        </select>
+        <textarea placeholder="Tell us about your transformation goals and current challenges..."></textarea>
+        <button class="btn" type="submit" style="width:100%;justify-content:center">Schedule Consultation</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="map-ph">
+    <div class="map-inner">
+      <span>🗺️</span>
+      <p>Global offices in 6 major markets serving enterprise clients worldwide</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-top">
+    <div class="foot-brand"><a class="logo" onclick="go('home')">Tech<span>Flow</span></a><p>Enterprise AI and digital transformation solutions.</p></div>
+    <div class="foot-col"><h4>Pages</h4><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('solutions')">Solutions</a></li><li><a onclick="go('cases')">Case Studies</a></li><li><a onclick="go('contact')">Contact</a></li></ul></div>
+    <div class="foot-col"><h4>Company</h4><ul><li><a onclick="go('about')">About</a></li><li><a onclick="go('leadership')">Leadership</a></li><li><a onclick="go('careers')">Careers</a></li><li><a onclick="go('insights')">Research</a></li></ul></div>
+    <div class="foot-col"><h4>Quick Links</h4><ul><li><a href="javascript:window.scrollTo(0,0)">Back to Top</a></li><li><a>Security & Compliance</a></li><li><a>Privacy Policy</a></li><li><a>Terms of Service</a></li></ul></div>
+  </div>
+  <div class="foot-bot"><p>© 2025 TechFlow Solutions Inc. All rights reserved.</p><div class="foot-legal"><a>Privacy Policy</a><a>Terms of Service</a><a>Security</a></div></div>
+</footer>
+</div>
+
+<script>
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.querySelector('[data-p="'+page+'"]')?.classList.add('active');
+  window.scrollTo(0,0);
+  document.getElementById('navlinks').classList.remove('open');
+  document.querySelector('.hamburger').classList.remove('open');
+}
+function toggleNav(){
+  document.getElementById('navlinks').classList.toggle('open');
+  document.querySelector('.hamburger').classList.toggle('open');
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting)e.target.classList.add('v');
+    });
+  },{threshold:0.1});
+  document.querySelectorAll('.fi').forEach(e=>observer.observe(e));
+});
+</script>
+</body>
+</html>
